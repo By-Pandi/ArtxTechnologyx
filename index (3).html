@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art ∩ Tech</title>
+<meta name="description" content="My personal research on the intersection of arts and technology">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+/* The intro shows on the first visit only. Add ?intro to the address to see it again, or ?nointro to skip it. */
+(function () {
+  var ALWAYS_SHOW_INTRO = false;   // false = the intro shows on the first visit only. Set it to true while testing to see it every time.
+  var skip = false;
+  try {
+    var q = location.search;
+    if (/[?&]nointro/.test(q)) skip = true;
+    else if (ALWAYS_SHOW_INTRO || /[?&]intro/.test(q)) skip = false;
+    else skip = localStorage.getItem("artxtech-intro-seen") === "1";
+  } catch (e) {}
+  document.documentElement.classList.toggle("intro-skip", skip);
+  document.body.classList.toggle("intro-open", !skip);
+})();
+</script>
+
+<canvas id="bg"></canvas>
+<div id="grain"></div>
+
+<header>
+  <h1>Art ∩ Tech</h1>
+  <p>A collection of intersections between technology and art.</p>
+</header>
+
+<main class="grid" id="grid">
+
+  <!-- Venn Diagram -->
+  <button class="card" type="button" data-title="Venn Diagram" data-popup-title="This is a Venn diagram" data-eq-note="The intersection is just the part that connects everything that A and B have in common. Not every part of everything connects, only what they share." data-tech="A diagram from set theory, introduced by John Venn in 1880 and widely used in statistics and probability. Two sets overlap, and the intersection holds what belongs to both. The formula states the following:" data-eq2="Art ∩ Tech = ?" data-eq="A ∩ B = { x : x ∈ A and x ∈ B }" data-text="Art and technology are different worlds, with different studies, approaches and even different kinds of people. A new wave is trying to build a connection between them, and that is what these pieces explore. In an intersection, what matters is what two things share, even when their fields are very different. Here that could be the medium: every piece of art needs a technique and a material, and digital media is the newest one of our century. Many pieces of art can live in both circles at once.">
+    <div class="figure" data-drawing="venn"></div>
+    <div class="label">Venn Diagram</div>
+  </button>
+
+  <!-- Vectors spatial intersection -->
+  <button class="card" type="button" style="--s:.8; --dy:10%" data-title="Vectors spatial intersection" data-tech="A tool from mathematics and physics: lines in space written as vectors. In three dimensions two lines often miss each other, so a meeting point is the exception. Space stretches infinitely in three directions, so there are infinitely many ways for a line to pass by another one, and very few ways to cross it." data-eq="Art(s) = a₁ + s·d₁&#10;Tech(t) = a₂ + t·d₂&#10;they meet when Art(s) = Tech(t)" data-text="In space, the intersection is a tiny point, almost a moment. Do art and technology share only a few points, even ephemeral ones? Or is the meeting a brief moment where something like digital media is created, before each line continues its own way? Are we standing at that crossing now?">
+    <div class="figure" data-drawing="vectors"></div>
+    <div class="label">Vectors spatial intersection</div>
+  </button>
+
+  <!-- Hyperbola and line -->
+  <button class="card" type="button" style="--s:1.12; --dy:8%" data-title="Hyperbola and line" data-popup-title="This is a hyperbola and a line" data-tech="Two curves from analytic geometry: a hyperbola, which has two separate branches, and a straight line. The line can meet the hyperbola at two points, at one, or at none. The formula states the following:" data-eq="Art: x·y = 1&#10;Tech: y = m·x + c" data-eq-note="In other words: the points where both equations are true at the same time. Sometimes there are two, sometimes one, sometimes none." data-eq2="m·x² + c·x − 1 = 0&#10;Art ∩ Tech = { (x, y) : x·y = 1 and y = m·x + c }&#10;Δ = c² + 4m  →  Δ &gt; 0: two points · Δ = 0: one · Δ &lt; 0: none" data-text="The hyperbola is dramatic, with branches that go everywhere, like art, which lives in the underground and in the elite alike, and can be an archive, functional or not. The line is steady, like technology, which tends to grow. Art tends to branch, and technology tends to grow. Where do they cross?">
+    <div class="figure" data-drawing="hyperbola"></div>
+    <div class="label">Hyperbola and line</div>
+  </button>
+
+  <!-- Steinmetz solid -->
+  <button class="card" type="button" style="--s:1.02; --dy:10%" data-title="Steinmetz solid" data-popup-title="This is a Steinmetz solid" data-tech="The solid that two cylinders of the same radius share when they cross at right angles. The formula states the following:" data-eq="Art: x² + y² ≤ r²&#10;Tech: x² + z² ≤ r²" data-eq-note="In other words: only the points that are inside both cylinders at the same time." data-eq2="Art ∩ Tech = { (x, y, z) : x² + y² ≤ r² and x² + z² ≤ r² }&#10;V = 16 r³ / 3" data-text="In the drawing we cannot see the cylinders, only the shared form, with its own shape and its own name. Maybe art and technology will end up as a form unlike either of them, its own unique shape. Is that the new wave?">
+    <div class="figure" data-drawing="steinmetz"></div>
+    <div class="label">Steinmetz solid</div>
+  </button>
+
+  <!-- Bell curves -->
+  <button class="card" type="button" data-title="Bell curves" data-popup-title="These are bell curves" data-tech="Two normal distributions, from statistics. In each one, most values sit near the mean (μ), and few sit in the tails. The formula states the following:" data-eq="Art(x) = 1 / (σ₁√(2π)) · e^( −(x − μ₁)² / 2σ₁² )&#10;Tech(x) = 1 / (σ₂√(2π)) · e^( −(x − μ₂)² / 2σ₂² )" data-eq-note="In other words: the overlap is the area under both curves at once. The closer the two means μ₁ and μ₂ are, the bigger it is." data-eq2="Art ∩ Tech = ∫ min( Art(x), Tech(x) ) dx" data-text="In the drawing the two curves only meet at their tails: the typical members of each field have nothing to do with the intersection, and only the odd ones out meet. If the typical centers move closer, the overlap grows, and if they move apart, it shrinks. Who is there? Designers, media artists, someone else?">
+    <div class="figure" data-drawing="bell-curves"></div>
+    <div class="label">Bell curves</div>
+  </button>
+
+  <!-- Wave interference -->
+  <button class="card" type="button" style="--dy:12%" data-title="Wave interference" data-popup-title="This is wave interference" data-tech="From physics: two waves that meet add up. In step they grow, out of step they cancel. The formula states the following:" data-eq="Art: y₁ = A·sin(kx − ωt)&#10;Tech: y₂ = A·sin(kx − ωt + φ)" data-eq-note="In other words: when the waves meet, their heights add up, and the shift φ between them decides if they grow or cancel." data-eq2="Art + Tech = 2A·cos(φ/2) · sin(kx − ωt + φ/2)&#10;φ = 0: they amplify · φ = π: they cancel" data-text="With art and technology, is the meeting amplifying or erasing? Is AI helping artists, or are we selling our art to a machine that can copy and produce it? Maybe it is both.">
+    <div class="figure" data-drawing="wave-interference"></div>
+    <div class="label">Wave interference</div>
+  </button>
+
+  <!-- Crossing orbits -->
+  <button class="card" type="button" style="--s:1.12; --dy:6%" data-title="Crossing orbits" data-popup-title="These are crossing orbits" data-tech="From astronomy: each body follows an ellipse around the same center. Two paths can share a point in space without the bodies ever being there at the same time. The formula states the following:" data-eq="Art(θ) = a₁(1 − e₁²) / (1 + e₁·cos θ)&#10;Tech(θ) = a₂(1 − e₂²) / (1 + e₂·cos θ)" data-eq-note="In other words: two orbits can cross as paths, but the two bodies also have to be there at the same moment." data-eq2="Art ∩ Tech = { P : P is on the Art orbit and on the Tech orbit }&#10;but a meeting also needs t₁ = t₂" data-text="Paths can connect without a clash. Art and technology can share a place and meet only when both happen to be there, or never meet at all.">
+    <div class="figure" data-drawing="crossing-orbits"></div>
+    <div class="label">Crossing orbits</div>
+  </button>
+
+  <!-- Eclipse -->
+  <button class="card" type="button" style="--s:1.12; --dy:6%" data-title="Eclipse" data-popup-title="This is a solar eclipse" data-tech="From astronomy: the Sun and the Moon look almost the same size from Earth, so the Moon can cover the Sun&#x27;s disk. The formula states the following:" data-eq="θ = 2 · arctan( d / 2D )" data-eq-note="In other words: how big something looks depends on its real size d and its distance D, and for the Sun and the Moon the two come out almost equal." data-eq2="Sun ≈ 0.5° · Moon ≈ 0.5°&#10;θ(Moon) ≥ θ(Sun)  →  the Moon covers the Sun" data-text="The moon and the sun have nothing in common, yet from Earth they line up into a striking moment. Maybe the intersection is only visual, two things that complement each other. And who eclipses who? Is technology covering art, or does it only look that way from where we stand?">
+    <div class="figure" data-drawing="eclipse"></div>
+    <div class="label">Eclipse</div>
+  </button>
+
+  <!-- Moiré patterns -->
+  <button class="card" type="button" style="--s:1.12; --dy:6%" data-title="Moiré patterns" data-popup-title="These are moiré patterns" data-tech="Two fine patterns laid over each other create a new, coarser pattern that exists in neither layer. Its frequency is the difference of the two. The formula states the following:" data-eq="Art(x) = sin(2πf₁x)&#10;Tech(x) = sin(2πf₂x)" data-eq-note="In other words: multiplying the two layers gives a new, slower pattern that is in neither of them." data-eq2="Art(x) · Tech(x) = ½ [ cos(2π(f₁ − f₂)x) − cos(2π(f₁ + f₂)x) ]&#10;the slow term, f₁ − f₂, is the moiré" data-text="The new pattern is in neither layer, and a tiny shift changes it completely. Different ways of seeing art and technology change the whole situation, and the same two worlds can give a huge variety of results.">
+    <div class="figure" data-drawing="moire"></div>
+    <div class="label">Moiré patterns</div>
+  </button>
+
+  <!-- Intersection 10 -->
+  <button class="card" type="button" style="--s:1.12; --dy:8%" data-title="Intersection 10" data-text="">
+    <div class="figure" data-drawing="drawing-10"></div>
+    <div class="label">Intersection 10</div>
+  </button>
+
+  <!-- Groin vault and rib vault -->
+  <button class="card" type="button" style="--s:1.12; --dy:8%" data-title="Groin vault and rib vault" data-text="">
+    <div class="figure" data-drawing="vault"></div>
+    <div class="label">Groin vault and rib vault</div>
+  </button>
+
+  <!-- Crossroads -->
+  <button class="card" type="button" style="--s:1.12; --dy:8%" data-title="Crossroads" data-text="">
+    <div class="figure" data-drawing="crossroads"></div>
+    <div class="label">Crossroads</div>
+  </button>
+
+</main>
+
+
+<!-- popup that opens when you click a crystal -->
+<dialog id="popup" aria-labelledby="popTitle">
+  <div class="inner">
+    <button class="close" type="button" id="close" aria-label="Close">×</button>
+    <div class="big" id="popFigure"></div>
+    <h2 id="popTitle"></h2>
+    <p id="popTech" class="tech"></p>
+    <div id="popEq" class="eq"></div>
+    <p id="popEqNote" class="note"></p>
+    <div id="popEq2" class="eq"></div>
+    <p id="popText"></p>
+  </div>
+</dialog>
+
+<!-- ============ intro, first visit only ============ -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Introduction" tabindex="-1">
+  <!-- the doodle is added here by script.js (it lives in drawings.js) -->
+  <p id="intro-q" aria-live="polite"></p>
+  <p id="intro-hint">click</p>
+  <button id="intro-skip" type="button">skip</button>
+</div>
+
+
+<script src="drawings.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
